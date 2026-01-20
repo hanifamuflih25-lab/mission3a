@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+:root {
+  --primary: #22c55e;
+  --primary-light: #dcfce7;
+  --accent: #f59e0b;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --bg-page: #fffdef;
+  --white: #ffffff;
+}
+
+/* ======================
+   RESET
+====================== */
+* {
+  box-sizing: border-box;
+  font-family: "poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+}
+
+/* ======================
+   HEADER
+====================== */
+.header {
+  height: 80px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+}
+
+.logo {
+height: auto;
+}
+
+/* ======================
+   PAGE / BODY AREA
+====================== */
+.page {
+  min-height: calc(100vh - 80px);
+  width: 100%;
+  background: var(--bg-page);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* ======================
+   LOGIN CARD
+====================== */
+.login-card {
+  width: 1440px;
+  max-width: 590px;
+  background: var(--white);
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ======================
+   FORM HEADER
+====================== */
+.form-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.form-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.form-header p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* ======================
+   FORM GROUP
+====================== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.required {
+  color: red;
+}
+
+/* ======================
+   INPUT
+====================== */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--primary);
+}
+
+/* ======================
+   PASSWORD WRAPPER
+====================== */
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input-wrapper i {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--text-light);
+}
+
+/* ======================
+   FORGOT PASSWORD
+====================== */
+.forgot-password {
+  text-align: right;
+  margin-top: 6px;
+}
+
+.forgot-password a {
+  font-size: 13px;
+  text-decoration: none;
+  color: #2563eb;
+}
+
+/* ======================
+   BUTTONS
+====================== */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 16px;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+/* ======================
+   DIVIDER
+====================== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ======================
+   GOOGLE BUTTON
+====================== */
+.btn-google {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+
+/* TABLET & MOBILE */
+@media (max-width: 768px) {
+
+  .header {
+    padding: 0 20px;
+  }
+
+  .page {
+    padding: 24px 16px;
+  }
+
+  .login-card {
+    padding: 32px 24px;
+    border-radius: 12px;
+  }
+
+  .form-header h1 {
+    font-size: 20px;
+  }
+
+  .form-header p {
+    font-size: 13px;
+  }
+}
+
+/* MOBILE SMALL */
+@media (max-width: 480px) {
+
+  .login-card {
+    padding: 24px 20px;
+  }
+
+  input {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  .btn-google {
+    font-size: 13px;
+    padding: 11px;
+  }
+
+  .forgot-password a {
+    font-size: 12px;
+  }
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1px;
+    bottom: 17px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light);
+    font-size: 18px;
+    padding: 4px 8px;
+    transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: var(--text-dark);
+} 
+
+.toggle-password1 {
+    position: absolute;
+    right: 1px;
+    bottom: 50px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light);
+    font-size: 18px;
+    padding: 4px 8px;
+    transition: color 0.3s ease;
+} 
+
+.toggle-password1:hover {
+    color: var(--text-dark);
+} 
+
+
+
+
+
+

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register| VideoBelajar</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../styles/register.css" />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- HEADER  -->
+    <header class="header">
+      <img src="../images/logo.png" alt="VideoBelajar Logo" class="logo" />
+    </header>
+
+    <!-- PAGE  -->
+    <main class="page">
+      <div class="login-card">
+        <!-- Form Header -->
+        <div class="form-header">
+          <h1>Pendaftaran Akun</h1>
+          <p>Yuk, daftarkan akunmu sekarang juga!</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <!-- Email -->
+          <div class="form-group">
+            <label for="name"
+              >Nama Lengkap <span class="required">*</span></label
+            >
+            <input
+              type="name"
+              id="name"
+              name="name"
+              placeholder="Masukkan nama Anda"
+              required
+            />
+            <label for="email">E-Mail <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Masukkan email Anda"
+              required
+            />
+            <label for="phone">No. HP <span class="required">*</span></label>
+            <div class="phone-row"> 
+                <div class="country-box">
+                <img  src="../images/Indonesia (ID).png" alt="ID">
+                <select> 
+                    <option value="+62">+62</option> 
+                    <option value="+1">+1</option>
+                </select>
+                </div>
+            <input type="tel" placeholder="8123456789" class="phone-number"/> 
+          
+        </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password"
+              >Kata Sandi <span class="required">*</span></label
+            >
+
+            <div class="password-input-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Masukkan kata sandi Anda"
+                required
+              />
+              <button type="button" class="toggle-password" id="togglePassword">
+                <i class="fas fa-eye-slash"></i>
+              </button>
+
+              <!-- Konfirmasi Password -->
+               <label for="password"
+              >Konfirmasi Kata Sandi <span class="required">*</span></label>
+            
+            <div class="password1-input-wrapper">
+              <input
+                type="Password"
+                id="Password"
+                name="Password"
+                placeholder="Konfirmasi Kata Sandi"
+                required
+              />
+              <button type="button button1" class="toggle-password1" id="togglePassword1">
+                <i class="fas fa-eye-slash"></i>
+              </button>
+            </div>
+            <!-- End: Konfirmasi Password -->
+            
+            <div class="forgot-password">
+              <a href="#">Lupa Password?</a>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <button type="submit" class="btn-primary">Masuk</button>
+          <button type="button" class="btn-secondary" id="btnRegister">
+            Daftar
+          </button>
+        </form>
+        <!-- redirect ke "register.html" -->
+        <script>
+          document
+            .getElementById("btnRegister")
+            .addEventListener("click", function () {
+              globalThis.location.href = "register.html";
+            });
+        </script>
+
+        <!-- Divider -->
+        <div class="divider">atau</div>
+
+        <!-- Google Login -->
+        <button class="btn-google" type="button" id="btnGoogleLogin">
+          <img src="../images/logos_google-icon.png" alt="Google" width="18" />
+          Masuk dengan Google
+        </button>
+        <!-- redirect ke "https://accounts.google.com/" -->
+        <script>
+          document
+            .getElementById("btnGoogleLogin")
+            .addEventListener("click", function () {
+              globalThis.location.href = "https://accounts.google.com/";
+            });
+        </script>
+
+        <!-- eyeoff mati nyala password -->
+        <script>
+          const togglePassword = document.getElementById("togglePassword");
+          const passwordInput = document.getElementById("password");
+
+          togglePassword.addEventListener("click", function (e) {
+            e.preventDefault();
+            const type =
+              passwordInput.getAttribute("type") === "password"
+                ? "text"
+                : "password";
+            passwordInput.setAttribute("type", type);
+
+            const icon = this.querySelector("i");
+            if (type === "password") {
+              icon.classList.remove("fa-eye");
+              icon.classList.add("fa-eye-slash");
+            } else {
+              icon.classList.remove("fa-eye-slash");
+              icon.classList.add("fa-eye");
+            }
+          });
+        </script>
+
+        <!-- eyeoff mati nyala confirm password -->
+        <script>
+          const togglePassword1 = document.getElementById("togglePassword1");
+          const passwordInput1 = document.getElementById("Password");
+
+          togglePassword1.addEventListener("click", function (e) {
+            e.preventDefault();
+            const type =
+              passwordInput1.getAttribute("type") === "Password"
+                ? "text"
+                : "Password";
+            passwordInput1.setAttribute("type", type);
+
+            const icon1 = this.querySelector("i");
+            if (type === "Password") {
+              icon1.classList.remove("fa-eye");
+              icon1.classList.add("fa-eye-slash");
+            } else {
+              icon1.classList.remove("fa-eye-slash");
+              icon1.classList.add("fa-eye");
+            }
+          });
+        </script>
+      </div>
+    </main>
+  </body>
+</html>
